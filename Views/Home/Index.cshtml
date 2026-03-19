@@ -1,0 +1,70 @@
+﻿@model IEnumerable<WebApplication1.Models.Yazi>
+@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+<div class="container my-5">
+    <section class="cyber-card p-4 p-md-5">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7">
+                <h1 class="display-5 fw-bold text-white mb-4">Hoş Geldiniz!</h1>
+                <h2 class="h4 text-purple-accent mb-4">Ben kimim ve burada neler paylaşıyorum?</h2>
+                <p class="lead text-light mb-4"> deneme yazısı   </p>
+                <p class="text-secondary">
+                    bu bir deneme yazısıdır ilerde buraya hakkımda olan bir yazı ekleyeceğim.
+                </p>
+            </div>
+
+            <div class="col-lg-5 d-flex justify-content-center">
+                <div class="position-relative">
+                    <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=400&q=80"
+                         alt="Profil"
+                         class="rounded-circle border border-4 border-purple-dark shadow-lg img-fluid"
+                         style="width: 300px; height: 300px; object-fit: cover;">
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<section id="yazilar" class="container py-5">
+    <h3 class="text-center text-white mb-5 fw-bold">Son Yazılar</h3>
+    <div class="row g-4">
+
+        @if (!Model.Any())
+        {
+            <div class="col-12 text-center text-secondary">
+                <p>Henüz yayında olan bir makale bulunmuyor. Çok yakında eklenecek!</p>
+            </div>
+        }
+
+        @foreach (var yazi in Model)
+        {
+            <div class="col-md-4">
+                <div class="cyber-card h-100 p-4 d-flex flex-column">
+                    <span class="badge bg-secondary mb-3 align-self-start" style="font-size: 0.8rem;">@yazi.Kategori</span>
+                    <h4 class="h5 text-white mb-3">@yazi.Baslik</h4>
+                    <p class="text-secondary small mb-4 flex-grow-1">@yazi.Ozet</p>
+                    <div class="d-flex justify-content-between align-items-center mt-auto">
+                        <small class="text-muted" style="font-size: 0.8rem;">@yazi.OlusturulmaTarihi.ToString("dd.MM.yyyy")</small>
+                        <a href="/Home/YaziDetay/@yazi.Id" class="text-purple-accent text-decoration-none fw-bold">Devamını Oku &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        }
+
+    </div>
+</section>
+
+<section id="iletisim" class="container py-5 text-center">
+    <div class="max-w-md mx-auto">
+        <h3 class="text-white mb-4">İletişime Geçin</h3>
+        <p class="text-secondary mb-4">Sorularınız veya geri bildirimleriniz için bana e-posta gönderebilirsiniz.</p>
+
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=segulcyber@gmail.com&su=Blog%20Üzerinden%20Mesaj"
+           target="_blank"
+           class="btn btn-purple-glow px-5 py-3 fw-bold">
+            Bana E-Posta Gönder
+        </a>
+    </div>
+</section>

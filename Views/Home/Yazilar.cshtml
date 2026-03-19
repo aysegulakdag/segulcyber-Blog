@@ -1,0 +1,37 @@
+﻿@model IEnumerable<WebApplication1.Models.Yazi>
+@{
+    ViewData["Title"] = "Tüm Yazılar";
+}
+
+<div class="container py-5 mt-4">
+    <div class="text-center mb-5">
+        <h1 class="display-5 fw-bold text-white">Siber Güvenlik <span class="text-purple-accent">Arşivi</span></h1>
+        <p class="text-secondary">Sistemde yayında olan tüm makaleler, araştırmalar ve CTF çözümleri.</p>
+    </div>
+
+    <div class="row g-4">
+
+        @if (!Model.Any())
+        {
+            <div class="col-12 text-center text-secondary py-5">
+                <p class="fs-5">Dizin şu an boş. Henüz yayında olan bir yazı bulunmuyor.</p>
+            </div>
+        }
+
+        @foreach (var yazi in Model)
+        {
+            <div class="col-md-4">
+                <div class="cyber-card h-100 p-4 d-flex flex-column shadow-lg">
+                    <span class="badge bg-secondary mb-3 align-self-start" style="font-size: 0.8rem;">@yazi.Kategori</span>
+                    <h4 class="h5 text-white mb-3">@yazi.Baslik</h4>
+                    <p class="text-secondary small mb-4 flex-grow-1">@yazi.Ozet</p>
+                    <div class="d-flex justify-content-between align-items-center mt-auto border-top border-secondary pt-3">
+                        <small class="text-muted" style="font-size: 0.8rem;">@yazi.OlusturulmaTarihi.ToString("dd.MM.yyyy")</small>
+                        <a href="/Home/YaziDetay/@yazi.Id" class="text-purple-accent text-decoration-none fw-bold">Devamını Oku &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        }
+
+    </div>
+</div>

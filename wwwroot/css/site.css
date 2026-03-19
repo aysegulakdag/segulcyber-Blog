@@ -1,0 +1,123 @@
+/* Arkaplan ve Renkleri */
+:root {
+    --bg-dark: #030712;
+    --purple-accent: #a855f7;
+    --purple-dark: #581c87;
+}
+
+body.bg-dark-custom {
+    background-color: var(--bg-dark);
+    color: #d1d5db;
+    scroll-behavior: smooth;
+}
+
+/* Header Ayarý */
+.custom-header {
+    background-color: rgba(0, 0, 0, 0.7) !important;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(88, 28, 135, 0.5);
+}
+
+.text-purple-accent {
+    color: var(--purple-accent);
+}
+
+/* Admin Butonu Parýltýsý */
+.btn-purple-glow {
+    background-color: var(--purple-dark);
+    color: white;
+    border-radius: 10px;
+    border: none;
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.4);
+    transition: 0.3s;
+}
+
+    .btn-purple-glow:hover {
+        background-color: var(--purple-accent);
+        box-shadow: 0 0 25px rgba(168, 85, 247, 0.6);
+        color: white;
+    }
+
+/* Blog Kartlarý - Glassmorphism */
+.cyber-card {
+    background-color: #111827;
+    border: 1px solid rgba(88, 28, 135, 0.5);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+    transition: 0.4s;
+}
+
+    .cyber-card:hover {
+        border-color: var(--purple-accent);
+        box-shadow: 0 0 40px rgba(168, 85, 247, 0.2);
+        transform: translateY(-5px);
+    }
+.terminal-logo {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 800;
+    font-size: 1.6rem;
+    letter-spacing: -1px;
+    color: #fff;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    transition: all 0.2s ease;
+}
+
+/* Baþýndaki ./ simgesi için */
+.terminal-prefix {
+    color: rgba(168, 85, 247, 0.5); /* Yarý saydam mor */
+    margin-right: 4px;
+    font-size: 1.2rem;
+}
+
+/* cyber kýsmýna daha keskin bir mor */
+.terminal-accent {
+    color: #a855f7;
+    text-shadow: 0 0 8px rgba(168, 85, 247, 0.6);
+}
+
+.terminal-cursor {
+    display: inline-block;
+    color: #a855f7; 
+    margin-left: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 800;
+    animation: blink 1s step-end infinite;
+    text-shadow: 0 0 8px rgba(168, 85, 247, 0.8);
+  
+}
+
+@keyframes blink {
+    from, to {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+.terminal-logo:hover {
+    color: #fff; /* Üzerine gelince beyaz olsun */
+    text-shadow: 0 0 20px rgba(168, 85, 247, 1); /* Parlamasý artsýn */
+}
+
+.cyber-card .text-muted,
+.cyber-card .text-secondary,
+.cyber-card .small.text-muted {
+    color: #a1a1aa !important; 
+    font-weight: 500;
+}
+
+/* Footer ikonlarý için üzerine gelince parlama efekti */
+.hover-purple:hover {
+    color: #a855f7 !important;
+    text-shadow: 0 0 10px rgba(168, 85, 247, 0.8);
+    transform: translateY(-2px);
+}
+
+.transition-all {
+    transition: all 0.3s ease;
+}

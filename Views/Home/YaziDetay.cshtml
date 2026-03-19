@@ -1,0 +1,31 @@
+﻿@model WebApplication1.Models.Yazi
+@{
+    ViewData["Title"] = Model.Baslik;
+}
+
+<div class="container py-5 mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+
+            <div class="mb-4">
+                <a href="/Home/Yazilar" class="text-secondary text-decoration-none hover-purple">
+                    <span class="fs-4">&larr;</span> Arşive Geri Dön
+                </a>
+            </div>
+
+            <div class="cyber-card p-4 p-md-5 shadow-lg" style="border-top: 4px solid #a855f7;">
+
+                <div class="d-flex justify-content-between align-items-center mb-4 border-bottom border-secondary pb-3">
+                    <span class="badge bg-secondary fs-6" style="letter-spacing: 1px;">@Model.Kategori</span>
+                    <span class="text-secondary font-monospace">@Model.OlusturulmaTarihi.ToString("dd MMMM yyyy")</span>
+                </div>
+
+                <h1 class="display-5 fw-bold text-white mb-5">@Model.Baslik</h1>
+
+                <div class="text-light fs-5 lh-lg" style="white-space: pre-wrap;">@Model.Icerik</div>
+
+            </div>
+
+        </div>
+    </div>
+</div>

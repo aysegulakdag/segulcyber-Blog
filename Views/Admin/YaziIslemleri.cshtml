@@ -1,0 +1,67 @@
+﻿@model WebApplication1.Models.Yazi
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Yazı İşlemleri";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+
+            <div class="d-flex align-items-center mb-4">
+                <span class="text-purple-accent fs-3 me-2">./</span>
+                <h2 class="text-white fw-bold mb-0">Yazı <span class="text-purple-accent">Editörü</span><span class="terminal-cursor">_</span></h2>
+            </div>
+
+            <div class="cyber-card p-4 p-md-5 shadow-lg" style="border-top: 4px solid #a855f7; border-radius: 15px;">
+
+                <form asp-action="YaziIslemleri" method="post">
+                    <input type="hidden" asp-for="Id" />
+
+                    <div class="row g-4">
+
+                        <div class="col-md-12">
+                            <label class="form-label text-secondary small fw-bold" style="letter-spacing: 1px;">MAKALE BAŞLIĞI</label>
+                            <input asp-for="Baslik" required class="form-control bg-dark text-white border-secondary p-3"
+                                   placeholder="Örn: Ağ Anomali Tespitinde Makine Öğrenmesi" style="border-radius: 8px;">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label text-secondary small fw-bold" style="letter-spacing: 1px;">KATEGORİ</label>
+                            <input asp-for="Kategori" class="form-control bg-dark text-white border-secondary p-3"
+                                   placeholder="Örn: Makine Öğrenmesi, CTF, Sızma Testi..." style="border-radius: 8px;">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label text-secondary small fw-bold" style="letter-spacing: 1px;">YAYIN DURUMU</label>
+                            <select asp-for="YayindaMi" class="form-select bg-dark text-white border-secondary p-3" style="border-radius: 8px;">
+                                <option value="true">Yayında</option>
+                                <option value="false">Taslak (Gizli)</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label text-secondary small fw-bold" style="letter-spacing: 1px;">KISA ÖZET</label>
+                            <textarea asp-for="Ozet" class="form-control bg-dark text-white border-secondary p-3"
+                                      rows="2" placeholder="Blog kartlarında görünecek 1-2 cümlelik özet metni..."
+                                      style="border-radius: 8px;"></textarea>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label text-secondary small fw-bold" style="letter-spacing: 1px;">MAKALE İÇERİĞİ</label>
+                            <textarea asp-for="Icerik" required class="form-control bg-dark text-white border-secondary p-3 font-monospace"
+                                      rows="12" placeholder="Makalenin detaylarını buraya girebilirsiniz..."
+                                      style="border-radius: 8px;"></textarea>
+                        </div>
+
+                        <div class="col-12 d-flex justify-content-end gap-3 mt-4">
+                            <a asp-action="Index" class="btn btn-outline-secondary px-4 py-2 fw-bold" style="border-radius: 8px;">İptal Et</a>
+                            <button type="submit" class="btn px-5 py-2 fw-bold text-white" style="background-color: #a855f7; border-radius: 8px;">Kaydet</button>
+                        </div>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>

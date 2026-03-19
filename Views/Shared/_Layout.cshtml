@@ -1,0 +1,57 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] - segulcyber</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body class="bg-dark-custom text-light">
+
+    <header class="navbar navbar-expand-md navbar-dark sticky-top shadow-sm custom-header">
+        <div class="container py-2">
+            <a class="terminal-logo text-decoration-none" href="/">
+                <span class="terminal-prefix">./</span>segul<span class="terminal-accent">cyber</span><span class="terminal-cursor">_</span>
+            </a>
+
+            <div class="navbar-nav ms-auto d-none d-md-flex align-items-center gap-4">
+                <a class="nav-link" href="/Home/Yazilar">Bloglar/Yazılar</a>
+                <a class="nav-link" href="/#iletisim">İletişim</a>
+                <a href="/Admin/Login" class="btn btn-purple-glow btn-sm ms-2">Admin Girişi</a>
+            </div>
+        </div>
+    </header>
+
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <footer class="border-top border-secondary mt-5 py-4" style="background-color: #0a0a0a;">
+        <div class="container d-flex flex-column justify-content-center align-items-center gap-3">
+
+            <div class="d-flex gap-4">
+                <a href="https://github.com/segulay" target="_blank" class="text-secondary text-decoration-none hover-purple transition-all" title="GitHub Profilim">
+                    <i class="bi bi-github fs-5"></i>
+                </a>
+                <a href="https://linkedin.com/in/segulay" target="_blank" class="text-secondary text-decoration-none hover-purple transition-all" title="LinkedIn Profilim">
+                    <i class="bi bi-linkedin fs-5"></i>
+                </a>
+                <a href="https://instagram.com/segulcyber" target="_blank" class="text-secondary text-decoration-none hover-purple transition-all" title="Instagram Profilim">
+                    <i class="bi bi-instagram fs-5"></i>
+                </a>
+            </div>
+
+            <div class="text-secondary small">
+                &copy; 2026 segulcyber. Tüm hakları saklıdır.
+            </div>
+
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
